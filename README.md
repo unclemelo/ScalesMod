@@ -1,47 +1,58 @@
-# ScalesMod
+<p align="center">
+  <img src="assets/scalesmod.png" alt="ScalesMod PFP" width="200" height="200">
+</p>
 
-**A modular Discord moderation bot built with Python and discord.py.**
+<h1 align="center">ScalesMod</h1>
 
-ScalesMod is designed to provide server moderation, automated protection, and customizable functionality through a modular Cog system.
+<p align="center">
+  A modular Discord bot for server moderation, automated protection, and customizable Cogs.<br>
+  Built with <code>discord.py</code> and managed with <code>uv</code>.
+</p>
+
+<p align="center">
+  <a href="#installation"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.10 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3176A6?style=for-the-badge" alt="MIT license"></a>
+  <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&amp;logo=uv&amp;logoColor=white" alt="Managed with uv"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/unclemelo/ScalesMod/actions/workflows/lint.yml"><img src="https://img.shields.io/badge/Lint-Ruff-D7FF64?style=for-the-badge&amp;logo=ruff&amp;logoColor=white" alt="Lint and format with Ruff"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> &middot;
+  <a href="#configuration">Configuration</a> &middot;
+  <a href="#creating-a-cog">Cogs</a> &middot;
+  <a href="#permissions">Permissions</a> &middot;
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
 ## Features
 
 - **Modular Architecture** – Features are separated into individual Cogs.
-- **Automatic Cog Loading** – Loads extensions from the `cogs/` directory.
-- **Error Handling** – Reports startup, extension-loading, and Discord connection errors.
+- **Automatic Cog Loading** – Loads extensions from the `cogs/` directory on startup.
+- **Error Handling** – Reports startup, extension-loading, and Discord connection issues.
 - **GIF Upload Protection** – Blocks uploaded `.gif` attachments while allowing Discord's built-in GIF picker.
-- **Console Logging** – Color-coded startup and error messages.
-- **Environment Configuration** – Keeps sensitive configuration outside the source code.
-
----
-
-## Requirements
-
-- Python 3.10+
-- [uv](https://docs.astral.sh/uv/)
-- A Discord Bot Application
-- Discord Bot Token
+- **Console Logging** – Color-coded startup, status, and error output.
+- **Environment Configuration** – Keeps sensitive tokens and settings outside source files.
 
 ---
 
 ## Installation
 
-Clone the repository:
+Python 3.10 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/) are required, along with a Discord Bot Application and token.
+
+Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/unclemelo/ScalesMod
 cd ScalesMod
-```
-
-Install dependencies:
-
-```bash
 uv sync
 ```
 
-If you're setting up dependencies manually:
+If you are setting up dependencies manually:
 
 ```bash
 uv add discord.py python-dotenv colorama
@@ -58,9 +69,10 @@ Create a `.env` file in the project root:
 TOKEN=YOUR_DISCORD_BOT_TOKEN
 ```
 
-**Important:** Never commit your bot token to GitHub.
+> [!IMPORTANT]
+> Never commit `.env` or your Discord bot token to GitHub.
 
-Add the following to `.gitignore`:
+Make sure your `.gitignore` excludes local environment files and build/cache artifacts:
 
 ```gitignore
 .env
@@ -80,27 +92,22 @@ Start the bot from the project root:
 uv run python main.py
 ```
 
-The console will report:
-- Bot startup status.
-- Successfully loaded Cogs.
-- Failed Cog extensions.
-- Discord connection status.
-- Shutdown status.
+On startup and shutdown, the console reports:
+
+- Bot startup and Discord connection status
+- Successfully loaded Cogs and any failed extensions
+- Clean shutdown status
 
 ---
 
 ## Creating a Cog
 
-ScalesMod uses the `discord.py` Cog system.
-
-To add a new feature:
+ScalesMod uses the `discord.py` Cog system and automatically discovers Python files in `cogs/` when starting.
 
 1. Create a Python file inside `cogs/`.
-2. Define a Cog class.
+2. Define a `commands.Cog` subclass.
 3. Register event listeners or commands.
-4. Add an asynchronous `setup()` function.
-
-Example:
+4. Add an asynchronous `setup(bot)` function.
 
 ```python
 import discord
@@ -120,77 +127,42 @@ async def setup(bot):
     await bot.add_cog(ExampleCog(bot))
 ```
 
-Save it as:
+Save the file as `cogs/example.py`.
 
-```text
-cogs/example.py
-```
+> [!NOTE]
+> New Cogs are picked up on the next bot startup unless you add extension-reloading commands.
 
-ScalesMod automatically discovers and loads Python files inside `cogs/` when starting.
+---
 
-**Note:** New Cogs are loaded on the next bot startup unless you implement extension reloading.
+## Permissions
+
+Enable **Message Content Intent** for the bot in the Discord Developer Portal, and grant these permissions in your server:
+
+| Permission | Purpose |
+| --- | --- |
+| View Channels | Read server channels |
+| Send Messages | Send moderation notices |
+| Read Message History | Access message history for checks and actions |
+| Manage Messages | Delete prohibited attachments |
 
 ---
 
 ## Development & Quality Checks
 
-ScalesMod uses Ruff for linting and formatting.
-
-### Run lint checks
+ScalesMod uses [Ruff](https://docs.astral.sh/ruff/) for linting and formatting:
 
 ```bash
 uv run ruff check .
-```
-
-### Automatically fix lint issues
-
-```bash
 uv run ruff check . --fix
-```
-
-### Format the project
-
-```bash
 uv run ruff format .
-```
-
-### Check formatting without changing files
-
-```bash
 uv run ruff format --check .
 ```
 
-### Run all checks
+Run both checks together before opening a pull request:
 
 ```bash
 uv run ruff check . && uv run ruff format --check .
 ```
-
----
-
-## GitHub Status Checks
-
-![Lint](https://github.com/unclemelo/ScalesMod/actions/workflows/lint.yml/badge.svg)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-
-The lint badge requires a GitHub Actions workflow. The Python and license badges are informational.
-
----
-
-## Discord Bot Permissions
-
-Recommended permissions:
-
-| Permission | Purpose |
-|---|---|
-| View Channels | Read server channels |
-| Send Messages | Send moderation notices |
-| Read Message History | Access message history |
-| Manage Messages | Delete prohibited attachments |
-
-Enable **Message Content Intent** in the Discord Developer Portal.
 
 ---
 
@@ -214,19 +186,18 @@ Enable **Message Content Intent** in the Discord Developer Portal.
 
 Contributions, bug reports, and feature suggestions are welcome.
 
-When submitting changes:
-
-1. Keep features modular.
-2. Follow the existing Cog structure.
-3. Run Ruff before submitting.
-4. Test new functionality before opening a pull request.
+1. Keep new features modular and aligned with the existing Cog layout.
+2. Run Ruff lint and format checks before submitting.
+3. Test your changes before opening a pull request.
 
 ---
 
 ## License
 
-MIT LICENSE
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-**ScalesMod** — Modular moderation for Discord.
+<p align="center">
+  <strong>ScalesMod</strong> &mdash; Modular moderation for Discord.
+</p>
