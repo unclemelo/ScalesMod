@@ -1,15 +1,13 @@
-
-import discord
-import os
 import asyncio
+import os
 import traceback
 
+import discord
+from colorama import Fore, Style, init
 from discord.ext import commands
 from dotenv import load_dotenv
-from colorama import Fore, Style, init
 
 from utils.console import configure_console_encoding
-
 
 # ──────────────────────────────────────────────
 # Initialization
@@ -24,6 +22,7 @@ COGS_DIR = "cogs"
 
 # ──────────────────────────────────────────────
 # Logging
+
 
 def log(message: str, level: str = "info"):
     levels = {
@@ -43,17 +42,14 @@ def log(message: str, level: str = "info"):
 
 intents = discord.Intents.all()
 
-client = commands.AutoShardedBot(
-    command_prefix="!",
-    shard_count=1,
-    intents=intents
-)
+client = commands.AutoShardedBot(command_prefix="!", shard_count=1, intents=intents)
 
 client.remove_command("help")
 
 
 # ──────────────────────────────────────────────
 # Cog Loader
+
 
 async def load_cogs():
     if not os.path.isdir(COGS_DIR):
@@ -76,19 +72,26 @@ async def load_cogs():
             log(f"Loaded {extension}", "success")
             loaded += 1
 
-        except Exception as e:
+        except (
+            ImportError,
+            ModuleNotFoundError,
+            AttributeError,
+            TypeError,
+            commands.ExtensionError,
+        ) as e:
             log(f"Failed to load {extension}: {e}", "error")
             traceback.print_exc()
             failed += 1
 
     log(
         f"Cog loading complete: {loaded} loaded, {failed} failed.",
-        "success" if failed == 0 else "warn"
+        "success" if failed == 0 else "warn",
     )
 
 
 # ──────────────────────────────────────────────
 # Discord Events
+
 
 @client.event
 async def on_ready():
@@ -98,6 +101,7 @@ async def on_ready():
 
 # ──────────────────────────────────────────────
 # Main
+
 
 async def main():
     if not TOKEN:
@@ -123,7 +127,7 @@ async def main():
     except KeyboardInterrupt:
         log("Shutdown requested.", "warn")
 
-    except Exception as e:
+    except (discord.DiscordException, OSError, RuntimeError, ValueError) as e:
         log(f"Unexpected startup error: {e}", "critical")
         traceback.print_exc()
 

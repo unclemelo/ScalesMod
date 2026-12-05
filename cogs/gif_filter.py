@@ -1,4 +1,3 @@
-
 import discord
 from discord.ext import commands
 
@@ -16,14 +15,13 @@ class GifFilter(commands.Cog):
         # Check uploaded attachments
         for attachment in message.attachments:
             if attachment.filename.lower().endswith(".gif"):
-
                 try:
                     await message.delete()
 
                     await message.channel.send(
                         f"{message.author.mention}, uploading GIF files "
                         "is not allowed. Please use Discord's GIF picker instead.",
-                        delete_after=8
+                        delete_after=8,
                     )
 
                 except discord.Forbidden:
