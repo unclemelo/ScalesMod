@@ -170,13 +170,10 @@ uv run ruff check . && uv run ruff format --check .
 
 ## GitHub Status Checks
 
-You can use the following badges in your repository once GitHub Actions is configured:
-
-```markdown
 ![Lint](https://github.com/unclemelo/ScalesMod/actions/workflows/lint.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-```
+
 
 The lint badge requires a GitHub Actions workflow. The Python and license badges are informational.
 

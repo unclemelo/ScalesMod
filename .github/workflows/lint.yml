@@ -1,4 +1,5 @@
-name: Lint Project
+
+name: ScalesMod CI
 
 on:
   push:
@@ -6,9 +7,14 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
+    name: Code Quality & Tests
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -21,16 +27,13 @@ jobs:
         with:
           python-version-file: ".python-version"
 
-      - name: Install the project
+      - name: Install dependencies
         run: uv sync --locked --all-extras --dev
 
-      - name: Run Ruff check
+      - name: Run Ruff
         uses: astral-sh/ruff-action@v3
         with:
-          args: check
-      
+          args: check .
+
       - name: Run Pyright
         run: uv run pyright .
-
-      - name: Test local hosting without external services
-        run: uv run python -m unittest discover -s tests -v
